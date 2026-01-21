@@ -27,11 +27,11 @@ components:
     type: ColumnPanel
   - components:
     - name: tabulator
-      properties: {height: 500}
+      properties: {height: 700}
       type: form:dep_ze29tjgvmjzbxg:Tabulator
     layout_properties: {full_width_row: true}
     name: tabulator_container
-    properties: {height: '500', spacing_above: medium}
+    properties: {height: '700', spacing_above: medium}
     type: ColumnPanel
   - components:
     - name: lbl_status

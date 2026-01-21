@@ -457,13 +457,14 @@ class DashboardExplorer(DashboardExplorerTemplate):
 
         # Configure Tabulator
         self.tabulator.options = {
-            'layout': 'fitDataFill',
+            'layout': 'fitColumns',
             'pagination': True,
             'paginationSize': 25,
             'paginationSizeSelector': [10, 25, 50, 100],
             'movableColumns': True,
             'resizableColumns': True,
             'headerSort': True,
+            'height': '100%',
         }
 
         self.tabulator.columns = tabulator_columns

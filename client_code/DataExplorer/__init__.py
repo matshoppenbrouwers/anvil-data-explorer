@@ -77,7 +77,7 @@ class DataExplorer(DataExplorerTemplate):
 
             # Configure Tabulator options
             self.tabulator.options = {
-                'layout': 'fitDataFill',
+                'layout': 'fitColumns',
                 'pagination': True,
                 'paginationSize': 25,
                 'paginationSizeSelector': [10, 25, 50, 100],
@@ -85,6 +85,7 @@ class DataExplorer(DataExplorerTemplate):
                 'resizableColumns': True,
                 'headerSort': True,
                 'initialSort': [],
+                'height': '100%',
             }
 
             # Set columns and data

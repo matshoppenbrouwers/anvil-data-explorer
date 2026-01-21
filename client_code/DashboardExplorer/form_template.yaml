@@ -89,7 +89,7 @@ components:
       properties: {}
       type: FlowPanel
     - name: tabulator
-      properties: {height: 400}
+      properties: {height: 700}
       type: form:dep_ze29tjgvmjzbxg:Tabulator
     layout_properties: {full_width_row: true}
     name: detail_card

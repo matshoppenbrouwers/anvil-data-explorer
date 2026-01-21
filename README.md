@@ -1,7 +1,6 @@
 # Anvil Data Explorer
 
 A drop-in data exploration module for any Anvil app. Browse tables, filter data, and explore analytics dashboards without writing custom code.
-.
 
 ## Features
 
@@ -40,27 +39,46 @@ your-anvil-app/
 └── config.py                  # Optional - copy if you want to exclude tables
 ```
 
+**Important**: The forms (`DataExplorer`, `DashboardExplorer`, `DataExplorerHome`) must be at the **top level** of `client_code`, not nested inside other forms. If they appear nested under another form in the Anvil editor, drag them out to the top level.
+
 ### 2. Add Tabulator Dependency
 
 The Data Explorer uses the Tabulator library for tables. Add it to your app:
 
 1. Open your Anvil app in the editor
 2. Go to **Settings** → **Dependencies**
-3. Search for "Tabulator" and add it (or use dependency ID: `TGQCF3WT6FVL2EM2`)
+3. Click **Third Party** tab
+4. Enter dependency ID: `TGQCF3WT6FVL2EM2` and click **Add**
 
-### 3. Update Form Template (if needed)
+### 3. Update Tabulator Reference
+
+Anvil assigns a unique internal ID to each dependency per app. You need to update the form templates with your app's specific ID:
+
+1. Create a new blank form in Anvil (e.g., `TestForm`)
+2. Drag a **Tabulator** component from the Toolbox onto the form
+3. Save and check the generated `form_template.yaml` - look for a line like:
+   ```yaml
+   type: form:dep_xxxxxxxxxxxxxx:Tabulator
+   ```
+4. Copy your `dep_xxxxxxxxxxxxxx` value
+5. Update these two files, replacing the existing `dep_` reference:
+   - `client_code/DataExplorer/form_template.yaml`
+   - `client_code/DashboardExplorer/form_template.yaml`
+6. Delete the test form when done
+
+### 4. Update Form Template (if needed)
 
 The forms use `@theme:standard-page.html` as the HTML template. If your app uses a different template:
 
 1. Edit each `form_template.yaml` file
 2. Change the `html` property under `container` to match your app's template
 
-### 4. Set Startup Form
+### 5. Set Startup Form
 
 To use DataExplorerHome as your app's landing page:
 
-1. Go to **Settings** → **App** in the Anvil editor
-2. Set **Startup Form** to `DataExplorerHome`
+1. In the Anvil editor sidebar, right-click on `DataExplorerHome`
+2. Select **Set as startup form**
 
 Or link to it from your existing navigation.
 
