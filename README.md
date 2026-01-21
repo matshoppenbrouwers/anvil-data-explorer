@@ -1,6 +1,7 @@
 # Anvil Data Explorer
 
 A drop-in data exploration module for any Anvil app. Browse tables, filter data, and explore analytics dashboards without writing custom code.
+.
 
 ## Features
 
