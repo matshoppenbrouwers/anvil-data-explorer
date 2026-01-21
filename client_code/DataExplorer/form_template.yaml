@@ -28,7 +28,7 @@ components:
   - components:
     - name: tabulator
       properties: {height: 500}
-      type: form:TGQCF3WT6FVL2EM2:Tabulator
+      type: form:tabulator:Tabulator
     layout_properties: {full_width_row: true}
     name: tabulator_container
     properties: {height: '500', spacing_above: medium}
