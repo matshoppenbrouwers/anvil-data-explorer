@@ -1,0 +1,117 @@
+components:
+- components:
+  - components:
+    - name: lbl_title
+      properties: {bold: true, role: headline, text: Dashboard Explorer}
+      type: Label
+    - name: link_back
+      properties: {icon: 'fa:arrow-left', text: Back to Home}
+      type: Link
+    layout_properties: {full_width_row: true}
+    name: header_row
+    properties: {spacing_above: none}
+    type: FlowPanel
+  - components:
+    - name: lbl_select_table
+      properties: {bold: true, role: subheading, text: Select Dataset}
+      type: Label
+    - name: dd_table
+      properties: {include_placeholder: true, placeholder: Choose a dataset..., spacing_above: small}
+      type: DropDown
+    - name: lbl_table_desc
+      properties: {foreground: '#757575', spacing_above: small, text: ''}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: selection_card
+    properties: {role: card, spacing_above: medium}
+    type: ColumnPanel
+  - components:
+    - name: lbl_filters
+      properties: {bold: true, role: subheading, text: Filters}
+      type: Label
+    - name: slicers_panel
+      properties: {spacing_above: small}
+      type: FlowPanel
+    layout_properties: {full_width_row: true}
+    name: slicers_card
+    properties: {role: card, spacing_above: medium, visible: false}
+    type: ColumnPanel
+  - components:
+    - name: lbl_summary
+      properties: {bold: true, role: subheading, text: Summary}
+      type: Label
+    - name: summary_panel
+      properties: {spacing_above: small}
+      type: FlowPanel
+    layout_properties: {full_width_row: true}
+    name: summary_card
+    properties: {role: card, spacing_above: medium, visible: false}
+    type: ColumnPanel
+  - components:
+    - components:
+      - name: lbl_groupby
+        properties: {bold: true, text: 'Group by:'}
+        type: Label
+      - name: dd_groupby
+        properties: {include_placeholder: true, placeholder: None}
+        type: DropDown
+      name: groupby_row
+      properties: {}
+      type: FlowPanel
+    layout_properties: {full_width_row: true}
+    name: groupby_card
+    properties: {role: card, spacing_above: medium, visible: false}
+    type: ColumnPanel
+  - components:
+    - name: lbl_grouped
+      properties: {bold: true, role: subheading, text: Breakdown}
+      type: Label
+    - components:
+      - name: rp_grouped
+        properties: {}
+        type: RepeatingPanel
+      name: grouped_grid
+      properties: {auto_header: true, spacing_above: small}
+      type: DataGrid
+    layout_properties: {full_width_row: true}
+    name: grouped_card
+    properties: {role: card, spacing_above: medium, visible: false}
+    type: ColumnPanel
+  - components:
+    - components:
+      - name: lbl_detail
+        properties: {bold: true, role: subheading, text: Detail Data}
+        type: Label
+      - name: lbl_row_count
+        properties: {foreground: '#757575', text: ''}
+        type: Label
+      name: detail_header_row
+      properties: {}
+      type: FlowPanel
+    - name: tabulator
+      properties: {height: 400}
+      type: form:TGQCF3WT6FVL2EM2:Tabulator
+    layout_properties: {full_width_row: true}
+    name: detail_card
+    properties: {spacing_above: medium, visible: false}
+    type: ColumnPanel
+  - components:
+    - name: lbl_status
+      properties: {foreground: '#757575', text: Select a dataset to explore}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: status_row
+    properties: {spacing_above: small}
+    type: FlowPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true

@@ -1,0 +1,55 @@
+components:
+- components:
+  - components:
+    - name: lbl_title
+      properties: {bold: true, role: headline, text: Data Explorer}
+      type: Label
+    - name: link_back
+      properties: {icon: 'fa:arrow-left', text: Back to Home}
+      type: Link
+    layout_properties: {full_width_row: true}
+    name: header_row
+    properties: {spacing_above: none}
+    type: FlowPanel
+  - components:
+    - name: lbl_select_table
+      properties: {bold: true, role: subheading, text: Select Table}
+      type: Label
+    - name: dd_table
+      properties: {include_placeholder: true, placeholder: Choose a table..., spacing_above: small}
+      type: DropDown
+    - name: lbl_table_desc
+      properties: {foreground: '#757575', spacing_above: small, text: ''}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: selection_card
+    properties: {role: card, spacing_above: medium}
+    type: ColumnPanel
+  - components:
+    - name: tabulator
+      properties: {height: 500}
+      type: form:TGQCF3WT6FVL2EM2:Tabulator
+    layout_properties: {full_width_row: true}
+    name: tabulator_container
+    properties: {height: '500', spacing_above: medium}
+    type: ColumnPanel
+  - components:
+    - name: lbl_status
+      properties: {foreground: '#757575', text: Select a table to view data}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: status_row
+    properties: {spacing_above: small}
+    type: FlowPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true

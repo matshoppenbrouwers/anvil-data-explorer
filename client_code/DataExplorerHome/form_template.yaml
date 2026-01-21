@@ -1,0 +1,64 @@
+components:
+- components:
+  - components:
+    - name: lbl_title
+      properties: {bold: true, role: headline, text: Data Explorer}
+      type: Label
+    - name: lbl_subtitle
+      properties: {foreground: '#757575', text: Browse and analyze your Anvil data tables}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: header_row
+    properties: {spacing_above: none}
+    type: ColumnPanel
+  - components:
+    - name: card_data_explorer
+      properties: {role: card}
+      type: ColumnPanel
+      components:
+        - name: lbl_data_explorer_title
+          properties: {bold: true, role: subheading, text: Table Browser, icon: 'fa:table'}
+          type: Label
+        - name: lbl_data_explorer_desc
+          properties: {foreground: '#616161', text: 'Browse all tables with filtering, sorting, and pagination. Search across columns and export data.'}
+          type: Label
+        - name: btn_data_explorer
+          properties: {text: Open Table Browser, role: primary-color, spacing_above: medium}
+          type: Button
+    - name: card_dashboard
+      properties: {role: card}
+      type: ColumnPanel
+      components:
+        - name: lbl_dashboard_title
+          properties: {bold: true, role: subheading, text: Analytics Dashboard, icon: 'fa:chart-bar'}
+          type: Label
+        - name: lbl_dashboard_desc
+          properties: {foreground: '#616161', text: 'Explore data with dynamic filters, summary cards, group-by breakdowns, and detail tables.'}
+          type: Label
+        - name: btn_dashboard
+          properties: {text: Open Analytics Dashboard, role: primary-color, spacing_above: medium}
+          type: Button
+    layout_properties: {full_width_row: true}
+    name: cards_row
+    properties: {spacing_above: large}
+    type: FlowPanel
+  - components:
+    - name: lbl_table_count
+      properties: {foreground: '#9e9e9e', text: Loading...}
+      type: Label
+    layout_properties: {full_width_row: true}
+    name: footer_row
+    properties: {spacing_above: large}
+    type: FlowPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
